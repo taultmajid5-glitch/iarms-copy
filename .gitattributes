@@ -1,0 +1,31 @@
+# ============================================================
+# IARMS - file yang tetap di git tapi TIDAK ikut paket deploy
+# Paket deploy dibuat dengan:
+#   git archive --format=zip -o iarms-deploy.zip HEAD
+# ============================================================
+
+# Frontend lama (Vite / Express) - production memakai public/bundle.js
+/src                    export-ignore
+/index.html             export-ignore
+/server.ts              export-ignore
+/server.ts.bak          export-ignore
+/package.json           export-ignore
+/vite.config.ts         export-ignore
+/tsconfig.json          export-ignore
+/metadata.json          export-ignore
+/app/applet             export-ignore
+
+# State lama (sudah ada di PostgreSQL)
+/server_app_state.json  export-ignore
+
+# Testing, catatan & file sementara
+/tests                  export-ignore
+/phpunit.xml            export-ignore
+/tmp                    export-ignore
+/old_q9_funcs.txt       export-ignore
+/summary-project.md     export-ignore
+/summary-project2.md    export-ignore
+
+# File git itu sendiri
+/.gitignore             export-ignore
+/.gitattributes         export-ignore

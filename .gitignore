@@ -1,0 +1,45 @@
+# ============================================================
+# IARMS - file yang TIDAK masuk git
+# (storage/ dan bootstrap/cache/ sudah punya .gitignore sendiri)
+# ============================================================
+
+# --- Rahasia & konfigurasi per-environment ---
+.env
+.env.backup
+.env.production
+.env.*.local
+auth.json
+.claude/settings.local.json
+
+# --- Dependency (dipasang ulang dengan composer / npm) ---
+/vendor
+/node_modules
+/iarms-vendor
+
+# --- Database lokal SQLite (data sudah pindah ke PostgreSQL) ---
+/iarms_db
+/database/*.sqlite
+/database/*.sqlite-journal
+*.sqlite
+
+# --- Runtime & build Laravel / Vite ---
+/public/hot
+/public/storage
+/public/build
+/storage/*.key
+/storage/pail
+/dist
+.phpunit.result.cache
+.phpunit.cache
+
+# --- Log ---
+*.log
+
+# --- IDE / OS ---
+/.idea
+/.vscode
+/.fleet
+/.nova
+/.zed
+.DS_Store
+Thumbs.db

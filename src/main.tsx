@@ -373,21 +373,15 @@ if (typeof window !== "undefined") {
           }
         }
 
-        // 9. Core Projects & Custom Rows
+        // 9. Core Projects & Custom Rows (Database is the single source of truth)
         if (Array.isArray(state.projectConfigs) && state.projectConfigs.length > 0) {
-          const cur = localStorage.getItem(STORAGE_KEYS.PROJECT_CONFIGS);
-          if (!cur || cur === "[]") {
-            _origSetItem(STORAGE_KEYS.PROJECT_CONFIGS, JSON.stringify(state.projectConfigs));
-            _origSetItem(STORAGE_KEYS.PROJECT_CONFIGS_ALT, JSON.stringify(state.projectConfigs));
-            _origSetItem(STORAGE_KEYS.PROJECT_CONFIGS_AFS, JSON.stringify(state.projectConfigs));
-          }
+          _origSetItem(STORAGE_KEYS.PROJECT_CONFIGS, JSON.stringify(state.projectConfigs));
+          _origSetItem(STORAGE_KEYS.PROJECT_CONFIGS_ALT, JSON.stringify(state.projectConfigs));
+          _origSetItem(STORAGE_KEYS.PROJECT_CONFIGS_AFS, JSON.stringify(state.projectConfigs));
         }
         if (Array.isArray(state.customRows) && state.customRows.length > 0) {
-          const cur = localStorage.getItem(STORAGE_KEYS.CUSTOM_ROWS);
-          if (!cur || cur === "[]") {
-            _origSetItem(STORAGE_KEYS.CUSTOM_ROWS, JSON.stringify(state.customRows));
-            _origSetItem(STORAGE_KEYS.CUSTOM_ROWS_ALT, JSON.stringify(state.customRows));
-          }
+          _origSetItem(STORAGE_KEYS.CUSTOM_ROWS, JSON.stringify(state.customRows));
+          _origSetItem(STORAGE_KEYS.CUSTOM_ROWS_ALT, JSON.stringify(state.customRows));
         }
 
         // 10. Generic Menu States map
@@ -405,10 +399,8 @@ if (typeof window !== "undefined") {
         window.dispatchEvent(new CustomEvent("iarms_server_state_hydrated", { detail: state }));
         window.dispatchEvent(new CustomEvent("iarms_permissions_changed", { detail: state.menuPermissions }));
 
-        // Initial push of any pre-existing local data to server
-        setTimeout(() => {
-          syncAllMenusToServer();
-        }, 1000);
+        window.dispatchEvent(new CustomEvent("afs_project_links_updated", { detail: state.projectConfigs }));
+        window.dispatchEvent(new CustomEvent("afs_data_synced", { detail: { merged: state.customRows } }));
       }
     })
     .catch((err) => {
