@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\RiskRegisterController;
 use App\Http\Controllers\Api\GoogleSheetSyncController;
 use App\Http\Controllers\Api\EmployeeController;
 use App\Http\Controllers\Api\AiController;
+use App\Http\Controllers\Api\AuthController;
 
 // Health Check
 Route::get('/health', fn() => response()->json(['status' => 'ok', 'framework' => 'Laravel 12', 'timestamp' => now()->toISOString()]));
@@ -43,3 +44,10 @@ Route::post('/employees/sync-sheet', [EmployeeController::class, 'syncSheet']);
 
 // AI Recommendation Prioritization
 Route::post('/ai/prioritize-recommendations', [AiController::class, 'prioritizeRecommendations']);
+
+// Auth & User Password Management (Server-side, independent of GAS)
+Route::post('/auth/register', [AuthController::class, 'register']);
+Route::post('/auth/resend-password', [AuthController::class, 'resendPassword']);
+Route::post('/auth/reset-password-request', [AuthController::class, 'resetPasswordRequest']);
+Route::post('/auth/reset-password-verify', [AuthController::class, 'resetPasswordVerify']);
+Route::post('/auth/change-password', [AuthController::class, 'changePassword']);
